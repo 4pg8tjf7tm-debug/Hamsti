@@ -1,0 +1,35 @@
+// Logros permanentes. test(p) recibe el perfil.
+import { NEGLECT } from './finals.js';
+const skins = (p) => Object.keys(p.skins).length; const seen = (p) => Object.keys(p.seen).length; const finals = (p) => Object.keys(p.seen).filter((k) => !k.startsWith('ev_')).length;
+export const ACHS = [
+  ['first', 'Bienvenido a casa', 'Adopta tu primer hámster', (p) => [Object.keys(p.pets).length, 1]],
+  ['day1', 'Un día entero', 'Supera 24 horas con un hámster', (p) => [p.stats.bestDays, 1]],
+  ['day7', 'Una semana juntos', 'Supera 7 días con un hámster', (p) => [p.stats.bestDays, 7]],
+  ['day30', 'Un mes de pipas', 'Supera 30 días con un hámster', (p) => [p.stats.bestDays, 30]],
+  ['day100', 'Centenario', 'Supera 100 días con un hámster', (p) => [p.stats.bestDays, 100]],
+  ['day365', 'Un año de mofletes', 'Supera 365 días con un hámster', (p) => [p.stats.bestDays, 365]],
+  ['pet', 'Manos suaves', 'Acarícialo 50 veces', (p) => [p.stats.pets || 0, 50]],
+  ['squeak', '¡Cuac!', 'Aprieta un peluche 30 veces', (p) => [p.stats.squeaks || 0, 30]],
+  ['clean', 'Como los chorros del oro', 'Recoge 60 suciedades', (p) => [p.stats.cleaned || 0, 60]],
+  ['feed', 'Camarero del mes', 'Rellena el comedero 25 veces', (p) => [p.stats.feeds || 0, 25]],
+  ['snack', 'Chef de pipas', 'Dale 40 chuches', (p) => [p.stats.snacks || 0, 40]],
+  ['trust', 'Amigos para siempre', 'Llega a 95 de confianza', (p) => [p.stats.bestTrust || 0, 95]],
+  ['wheel', 'Kilómetro cero', 'Que recorra 10 km en la rueda', (p) => [Math.floor((p.stats.wheelM || 0) / 100) / 10, 10]],
+  ['shop10', 'Interiorista', 'Compra 10 objetos', (p) => [p.stats.bought || 0, 10]],
+  ['shop40', 'Mansión hámster', 'Compra 40 objetos', (p) => [p.stats.bought || 0, 40]],
+  ['skins5', 'Coleccionista', 'Descubre 5 apariencias', (p) => [skins(p), 5]],
+  ['skins20', 'Experto en mofletes', 'Descubre 20 apariencias', (p) => [skins(p), 20]],
+  ['skins50', 'El libro completo', 'Descubre las 50 apariencias', (p) => [skins(p), 50]],
+  ['rare', 'Tesoro peludo', 'Consigue un hámster raro o superior', (p) => [p.stats.rarest || 0, 2]],
+  ['legend', 'Leyenda en casa', 'Consigue un legendario o mítico', (p) => [p.stats.rarest || 0, 4]],
+  ['ev10', 'Testigo de lo absurdo', 'Descubre 10 sucesos graciosos', (p) => [Object.keys(p.seen).filter((k) => k.startsWith('ev_')).length, 10]],
+  ['fin10', 'Cronista de despedidas', 'Descubre 10 finales distintos', (p) => [finals(p), 10]],
+  ['album60', 'Enciclopedia del disparate', 'Presencia 60 sucesos o finales distintos', (p) => [seen(p), 60]],
+  ['duo', 'Compañeros de piso', 'Ten 2 hámsteres a la vez', (p) => [p.stats.most || 0, 2]],
+  ['five', 'Familia numerosa', 'Ten 5 hámsteres a la vez', (p) => [p.stats.most || 0, 5]],
+  ['palace', 'Las llaves del palacio', 'Compra la jaula más grande', (p) => [p.stats.cages || 0, 4]],
+  ['hoop1', 'Dos puntos', 'Mete tu primera canasta', (p) => [p.stats.baskets || 0, 1]],
+  ['hoop50', 'Mano caliente', 'Mete 50 canastas', (p) => [p.stats.baskets || 0, 50]],
+  ['recover', 'Reencuentro', 'Recupera a un hámster querido', (p) => [p.stats.recovered || 0, 1]],
+].map(([id, name, desc, test]) => ({ id, name, desc, test }));
+export { NEGLECT };

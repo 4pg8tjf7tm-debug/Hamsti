@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Simulador de Hámster</string>
+    <string name="title_activity_main">Simulador de Hámster</string>
+    <string name="package_name">com.vdpgames.hamster</string>
+    <string name="custom_url_scheme">com.vdpgames.hamster</string>
+</resources>

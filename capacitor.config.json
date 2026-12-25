@@ -1,0 +1,19 @@
+{
+  "appId": "com.vdpgames.hamster",
+  "appName": "Simulador de Hámster",
+  "webDir": "dist",
+  "backgroundColor": "#fdb03a",
+  "loggingBehavior": "debug",
+  "zoomEnabled": false,
+  "ios": {
+    "contentInset": "never",
+    "scrollEnabled": false,
+    "allowsLinkPreview": false
+  },
+  "plugins": {
+    "SystemBars": {
+      "hidden": true,
+      "initialViewportFitValueHint": "cover"
+    }
+  }
+}

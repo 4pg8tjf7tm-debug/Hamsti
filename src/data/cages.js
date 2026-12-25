@@ -1,0 +1,11 @@
+// Los cinco modelos de jaula. Cada uno es más ancho de verdad (y más alto en pantalla), con su relieve, sus plataformas fijas y su estilo.
+// plats: plataformas de obra {id, x (centro), w, y (altura sobre el lecho), side (lado de la rampa), run (largo de rampa), from}
+const hill = (u, c, w) => Math.exp(-(((u - c) / w) ** 2));
+export const CAGES = [
+  { id: 'urna', name: 'Urna inicial', short: 'Urna', cap: 1, W: 1800, price: 0, desc: 'Una sola planta, todo a mano. Perfecta para empezar.', prof: null, plats: [], look: { post: 9, tint: '255,252,244' } },
+  { id: 'terrario', name: 'Terrario de roble', short: 'Terrario', cap: 2, W: 2250, price: 350, desc: 'Un cuarto más de sitio y una loma de serrín donde excavar a gusto.', prof: (u, z) => 64 * hill(u, 0.13, 0.11) * (0.55 + z * 0.6) - 16 * hill(u, 0.55, 0.12), plats: [], look: { post: 16, tint: '255,246,226', slats: true } },
+  { id: 'loft', name: 'Loft de dos plantas', short: 'Loft', cap: 3, W: 2650, price: 800, desc: 'Altillo de obra con rampa ancha: planta baja para jugar, arriba para descansar.', prof: (u, z) => 30 * hill(u, 0.92, 0.12) * z, plats: [{ id: 'p1', x: 480, w: 720, y: 390, side: 1, run: 430, from: 'g' }], look: { post: 12, tint: '246,250,255', brick: true } },
+  { id: 'invernadero', name: 'Invernadero', short: 'Invernadero', cap: 4, W: 3050, price: 1500, desc: 'Techo de cristal, dos balcones enfrentados y un valle en medio.', prof: (u, z) => 40 * (Math.abs(u - 0.5) * 2) ** 2 * (0.6 + z * 0.5) - 14, plats: [{ id: 'p1', x: 420, w: 600, y: 380, side: 1, run: 420, from: 'g' }, { id: 'p2', x: 2640, w: 600, y: 380, side: -1, run: 420, from: 'g' }], look: { post: 11, tint: '236,252,240', arches: true } },
+  { id: 'palacio', name: 'Palacio', short: 'Palacio', cap: 5, W: 3450, price: 2600, desc: 'Cinco inquilinos, tres alturas y una torre con las mejores vistas.', prof: (u, z) => 34 * hill(u, 0.36, 0.08) * z + 26 * hill(u, 0.98, 0.09), plats: [{ id: 'p1', x: 560, w: 860, y: 380, side: 1, run: 430, from: 'g' }, { id: 'p2', x: 330, w: 470, y: 760, side: 1, run: 400, from: 'p1' }, { id: 'p3', x: 3050, w: 640, y: 400, side: -1, run: 430, from: 'g' }], look: { post: 20, tint: '255,244,236', domes: true } },
+];
+export const cageOf = (home) => CAGES[Math.min(CAGES.length - 1, Math.max(0, home?.lv || 0))];

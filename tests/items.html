@@ -1,0 +1,3 @@
+<!doctype html><meta charset=utf8><body style="margin:0;background:#f7e3bd"><canvas id=c></canvas><script type=module>
+import {ITEMS} from '/src/data/items.js'; import {thumb} from '/src/art/props.js'; const c=document.getElementById('c'),x=c.getContext('2d');const cols=13,W=142,H=150;c.width=cols*W;c.height=Math.ceil(ITEMS.length/cols)*H;
+ITEMS.forEach((it,i)=>{x.save();x.translate((i%cols)*W,Math.floor(i/cols)*H);thumb(x,it,W,H-16);x.fillStyle='#333';x.font='11px sans-serif';x.fillText(it.id,6,H-4);x.restore();});</script>

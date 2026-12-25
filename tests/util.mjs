@@ -1,0 +1,13 @@
+// Montaje común de las pruebas sin pantalla: una partida y su jaula, con reloj y azar controlados
+globalThis.Path2D ??= class { ellipse() {} addPath() {} moveTo() {} lineTo() {} closePath() {} bezierCurveTo() {} quadraticCurveTo() {} arc() {} rect() {} roundRect() {} };
+import { Game, newProfile } from '../src/sim/game.js'; import { Cage } from '../src/sim/cage.js'; import { clock } from '../src/core/clock.js'; import { ITEM } from '../src/data/items.js'; import { mulberry } from '../src/core/math.js';
+export { Game, newProfile, Cage, clock, ITEM, mulberry };
+export function mk({ n = 1, lv = 0, items = [], seed = 7, only = false, mortal = false } = {}) {
+  Math.random = mulberry(seed * 131 + 5); const g = new Game(newProfile(clock.now()), { rnd: mulberry(seed), persist: () => true }); g.p.flags.immortal = !mortal; g.p.flags.tutDone = true; g.beginAdoption('draw'); g.finishAdoption('Uno'); g.p.coins = 9e5; if (lv) g.buyCage(lv);
+  for (let i = 1; i < n; i++) { g.p.adAdopt = { at: 1, id: 'x' + i }; g.beginAdoption('extra'); g.finishAdoption(['Dos', 'Tres', 'Cuatro', 'Cinco'][i - 1]); } if (only) g.home.items = g.home.items.filter((i) => /^(bowl|bottle|sub|frame)_/.test(i.id)); for (const id of items) { const i = g.buy(id); if (i?.uid) g.place(i.uid); }
+  const tilt = { gx: 0, gy: 1, shake: 0, update: () => [0, 0] }, log = [], c = new Cage(g, { sound: (id, o) => log.push([id, o]), tilt, mic: null }); for (const a of c.actors) { a.run.macro = { asleep: false, until: clock.now() + 9e9 }; a.run.needs.energy = 95; }
+  const S = { g, c, tilt, log, a: c.actor, P: c.phys, it: (id) => g.home.items.find((i) => i.id === id && i.on), body: (id) => c.phys.bodies.get(S.it(id).uid), put: (id, x, y, z) => { const u = S.body(id); u.b.setTransform({ x: x / 100, y: y / 100 }, 0); u.b.setLinearVelocity({ x: 0, y: 0 }); u.b.setAngularVelocity(0); if (z != null) c.phys.setZ(u, z); u.b.setAwake(true); return u; }, still: () => { for (const a of c.actors) { a.think = function () { this.do('sit', 30); }; a.clear(); } },
+    run: (secs, f, dt = 1 / 60) => { for (let i = 0; i < Math.round(secs / dt); i++) { c.update(dt, { hour: 22 }); if (f?.(i)) return i * dt; } return -1; } }; return S;
+}
+/** ejecuta una conducta entera desde un punto y devuelve lo que ha pasado en cada fotograma */
+export function act(S, plan, id, { from = 330, max = 90, each } = {}) { const A = S.a, it = id && S.it(id); A.clear(); A.level = 'g'; A.mode = 'auto'; A.x = Math.max(120, Math.min(S.c.W - 120, (it ? it.x : A.x) + from)); A.z = 0.3; A.teleport(); A[plan + 'Plan'](it); A.goalName = 'prueba'; const last = A.plan.at(-1); return S.run(max, () => { each?.(A, it); return !A.plan.includes(last) && !A.plan.some((s) => s.tgt === it?.uid) && !A.drive && A.airY == null; }); }

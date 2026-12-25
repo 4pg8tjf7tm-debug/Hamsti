@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Simulador de Hámster</title>
+<meta name="claude:search" content="Simulador de Hámster, de VDP GAMES: una mascota virtual 2D en una jaula que se inclina con el móvil. Cincuenta hámsteres por coleccionar, personalidades propias, tienda, decoración y cientos de despedidas disparatadas y ficticias.">
+<meta name="description" content="Cuida a un hámster con carácter propio, decora su jaula y colecciona 50 apariencias. Todas las despedidas son inventadas.">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#3b2a1f">
+<meta name="apple-mobile-web-app-title" content="Hámster">
+<meta name="format-detection" content="telephone=no">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" href="./icon-192.png">
+<link rel="apple-touch-icon" href="./icon-180.png">
+<style>
+html,body{margin:0;height:100%;background:#3b2a1f;overflow:hidden}
+#splash{position:fixed;inset:0;z-index:100;display:grid;place-items:center;background:radial-gradient(circle at 50% 44%,#ffdb8a,#f7b45a 55%,#e08a45);transition:opacity .45s ease}
+#splash.fuera{opacity:0;pointer-events:none}
+#splash img{width:min(44vmin,16rem);animation:llega .7s cubic-bezier(.2,.9,.3,1.1) both}
+#splash p{position:absolute;bottom:max(6vmin,calc(env(safe-area-inset-bottom) + 3vmin));margin:0;font:650 max(10px,2.5vmin)/1 'Figtree Variable',system-ui,sans-serif;letter-spacing:.34em;text-indent:.34em;color:#6b3414;animation:sale .6s .45s both}
+@keyframes llega{from{transform:translateY(8%) scale(.9);opacity:0}}
+@keyframes sale{from{opacity:0}}
+@media (prefers-reduced-motion:reduce){#splash *{animation-duration:.01s!important;animation-delay:0s!important}}
+</style>
+<script>window.__t0=performance.now()</script>
+</head>
+<body>
+<div id="app"><canvas id="scene"></canvas><canvas id="cine" hidden></canvas><div id="ui"></div></div>
+<div id="splash"><img src="./logo.webp" alt="Simulador de Hámster"><p>VDP GAMES</p></div>
+<script type="module" src="/src/main.js"></script>
+</body>
+</html>

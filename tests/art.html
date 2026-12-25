@@ -1,0 +1,8 @@
+<!doctype html><meta charset=utf8><body style="margin:0;background:#f2d9a8"><canvas id=c></canvas>
+<script type=module>
+import {SKINS,SKIN} from '/src/data/skins.js'; import {drawHamster} from '/src/art/rig.js'; import {POSES} from '/src/art/poses.js';
+const q=new URLSearchParams(location.search); const c=document.getElementById('c'),x=c.getContext('2d');
+if(q.get('m')==='poses'){const ks=Object.keys(POSES);const cols=9,W=200,H=180;c.width=cols*W;c.height=Math.ceil(ks.length/cols)*H;const sk=SKIN[q.get('s')||'dorado'];ks.forEach((k,i)=>{x.save();x.translate((i%cols)*W+W/2,Math.floor(i/cols)*H+H-26);drawHamster(x,sk,POSES[k](1.3),{t:1.3});x.restore();x.font='14px sans-serif';x.fillText(k,(i%cols)*W+8,Math.floor(i/cols)*H+16);});}
+else{const cols=10,W=185,H=195;c.width=cols*W;c.height=Math.ceil(SKINS.length/cols)*H;SKINS.forEach((s,i)=>{x.save();x.translate((i%cols)*W+W/2,Math.floor(i/cols)*H+H-24);x.scale(s.size,s.size);drawHamster(x,s,POSES[q.get('p')||'sitFront'](1.3),{t:1.3});x.restore();x.fillStyle='#333';x.font='13px sans-serif';x.fillText(s.name,(i%cols)*W+8,Math.floor(i/cols)*H+14);});}
+document.title='ok';
+</script>
